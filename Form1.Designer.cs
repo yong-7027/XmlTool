@@ -73,6 +73,7 @@
             // 
             // aseemblyName
             // 
+            this.aseemblyName.Cursor = System.Windows.Forms.Cursors.WaitCursor;
             this.aseemblyName.Location = new System.Drawing.Point(133, 16);
             this.aseemblyName.Name = "aseemblyName";
             this.aseemblyName.Size = new System.Drawing.Size(100, 20);
@@ -124,6 +125,7 @@
             // 
             // btnGenerate
             // 
+            this.btnGenerate.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnGenerate.DialogResult = System.Windows.Forms.DialogResult.OK;
             this.btnGenerate.Location = new System.Drawing.Point(344, 403);
             this.btnGenerate.Name = "btnGenerate";
@@ -241,6 +243,7 @@
             // btncancel
             // 
             this.btncancel.BackColor = System.Drawing.Color.LightGray;
+            this.btncancel.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btncancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btncancel.Location = new System.Drawing.Point(462, 403);
             this.btncancel.Name = "btncancel";
@@ -332,6 +335,7 @@
             // 
             // btnClear
             // 
+            this.btnClear.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnClear.Location = new System.Drawing.Point(16, 403);
             this.btnClear.Name = "btnClear";
             this.btnClear.Size = new System.Drawing.Size(75, 23);
