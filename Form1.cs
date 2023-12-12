@@ -52,7 +52,7 @@ namespace XmlTool
         private void btnGenerate_Click(object sender, EventArgs e)
         {
             // check if controls is empty
-            if (string.IsNullOrEmpty(aseemblyName.Text) || string.IsNullOrEmpty(processName.Text) || string.IsNullOrEmpty(batchStatusList.Text) || string.IsNullOrEmpty(name.Text) || string.IsNullOrEmpty(desc.Text) || string.IsNullOrEmpty(qtyEnforce.Text) || string.IsNullOrEmpty(qty.Value.ToString()))
+            if (string.IsNullOrEmpty(aseemblyName.Text) || string.IsNullOrEmpty(processName.Text) || string.IsNullOrEmpty(batchStatusList.Text) || string.IsNullOrEmpty(name.Text) || string.IsNullOrEmpty(qtyEnforce.Text) || string.IsNullOrEmpty(qty.Value.ToString()))
             {
                 MessageBox.Show("Please fill in all the fields!");
                 if(string.IsNullOrEmpty(aseemblyName.Text))
@@ -72,11 +72,6 @@ namespace XmlTool
                 else if (string.IsNullOrEmpty(name.Text))
                 {
                     name.Focus();
-                    return;
-                }
-                else if (string.IsNullOrEmpty(desc.Text))
-                {
-                    desc.Focus();
                     return;
                 }
                 else if (string.IsNullOrEmpty(qtyEnforce.Text))
@@ -126,7 +121,14 @@ namespace XmlTool
 
             // append Description node under BatchData node
             XmlElement descriptionElement = xmlDoc.CreateElement("Description");
-            descriptionElement.InnerText = desc.Text;
+            if (!string.IsNullOrEmpty(desc.Text))
+            {
+                descriptionElement.InnerText = desc.Text;
+            }
+            else
+            {
+                descriptionElement.InnerText = null;
+            }
             batchDataElement.AppendChild(descriptionElement);
 
             // append ActivationDate node under BatchData node
